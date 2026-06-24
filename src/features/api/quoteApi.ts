@@ -1,0 +1,13 @@
+import {putQuote} from "../quote/quoteSlice.ts";
+import type {AppDispatch} from "../../app/store.ts";
+
+export const fetchQuote = () => ((dispatch: AppDispatch) => {
+    dispatch(putQuote('Fetching quote...'));
+    fetch('https://api.gameofthronesquotes.xyz/v1/random')
+        .then(response => response.json())
+        .then(data => dispatch(putQuote(data.sentence)))
+        .catch(error => {
+            console.error(error);
+            dispatch(putQuote('Error fetching quote'));
+        });
+})
