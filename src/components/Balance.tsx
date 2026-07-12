@@ -1,12 +1,15 @@
 import {useAppSelector} from "../app/hooks.ts";
 import Bank from "./Bank.tsx";
-import {useRef} from "react";
+import {getRandomIndex, names} from "../utils/constants.ts";
+import {useMemo} from "react";
 
 const Balance = () => {
     const balance = useAppSelector(state => state.balance);
     const quote = useAppSelector(state => state.quote);
-    // const info = {name: "Braavos"};
-    const info = useRef({name: "Braavos"});
+    const index = getRandomIndex(names.length);
+    // const info = {name: names[index]};
+    // const [info] = useState({name: names[index]});
+    const info = useMemo(() => ({name: names[index]}), [index]);
 
     console.log('Rendered Balance component')
 
